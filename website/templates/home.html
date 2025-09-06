@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block content %}
+
+{%if user.is_authenticated %}
+<h1>Hwllo quick</h1>
+
+{% else  %}
+<div class="col-md-6 m-auto">
+    <br />
+<form method="POST" action={% url 'home' %}>
+  {% csrf_token %}
+  <div class="">
+    <h1 class="display-4 mb-5">Login</h1>
+    <input
+      name="username"
+      class="form-control"
+      id="exampleInputEmail1"
+      aria-describedby="emailHelp"
+      placeholder="Enter email"
+    />
+  </div>
+  <br/ >
+  <div class="mb-3">
+    <input
+      name="password"
+      type="password"
+      class="form-control"
+      id="exampleInputPassword1"
+      placeholder="password"
+    />
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</div>
+{% endif %}
+
+{% endblock %}
